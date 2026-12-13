@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Vocat share card</title>
+  <style>
+    @font-face { font-family: Fredoka; font-weight: 300 700; src: url('../node_modules/@fontsource-variable/fredoka/files/fredoka-latin-wght-normal.woff2') }
+    @font-face { font-family: Nunito; font-weight: 200 1000; src: url('../node_modules/@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2') }
+    body { margin: 0; width: 1200px; height: 630px; position: relative; overflow: hidden; background: linear-gradient(120deg,#fff1cf,#ffe49b) }
+    img, svg, main { position: absolute }
+    img { bottom: 0; right: 0; width: 850px }
+    main { left: 87px; top: 137px }
+    h1 { margin: 0; font: 640 162px/1.05 Fredoka; letter-spacing: -5px; color: #432e24 }
+    p { margin: 21px 0 0 5px; font: 770 48px/1.19 Nunito; letter-spacing: -.9px; color: #724b35 }
+    main svg { width: 90px; right: -83px; top: -12px }
+  </style>
+</head>
+<body>
+  <svg viewBox="0 0 1200 630" width="1200" height="630">
+    <defs>
+      <path id="star" d="M0-17Q2-3 13 0Q2 3 0 17Q-3 3-13 0Q-3-3 0-17" fill="#ffb530" stroke="#ffb530" stroke-width="3" stroke-linejoin="round"/>
+    </defs>
+    <path fill="#ffe29d" d="M0 495Q160 510 365 630H0Z"/>
+    <path fill="#ffefbb" d="M0 551Q165 586 370 630H0Z"/>
+    <path fill="#fffaf0" d="M935 99C910 99 911 73 942 73C934 37 989 22 1006 57C1038 3 1095 12 1113 50C1152 21 1183 46 1186 69L1200 68V99Z"/>
+    <use href="#star" transform="translate(746 162) scale(1.8)"/>
+    <use href="#star" transform="translate(701 188) scale(.86)"/>
+    <use href="#star" transform="translate(321 539) scale(.95)"/>
+    <circle cx="1040" cy="174" r="9" fill="#ffb845"/>
+    <circle cx="128" cy="97" r="7" fill="#ffb845"/>
+  </svg>
+  <img src="../public/study.svg" alt="">
+  <main>
+    <h1>Vocat</h1>
+    <svg viewBox="0 0 39 40" fill="none">
+      <path d="M6 19L9 5M16 25L29 13M20 35L34 33" stroke="#ff8c3d" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <p>Learn words<br>with offline<br>flashcards.</p>
+  </main>
+</body>
+</html>

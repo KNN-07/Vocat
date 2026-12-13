@@ -25,7 +25,9 @@ export default defineConfig({
         }))
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,webmanifest}'],
+        // The link preview is for crawlers and never used in the offline UI.
+        globIgnores: ['**/social-preview.png'],
         navigateFallback: 'index.html',
       },
     }),

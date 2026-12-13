@@ -2,6 +2,8 @@
 
 Vocat is a browser-based vocabulary learner. Start with 108 words across Japanese, French and Spanish packs, or make your own. The interface supports English and Vietnamese. The starter cards have English meanings. Set both languages independently when creating a pack.
 
+[Open Vocat on GitHub Pages](https://knn-07.github.io/Vocat/)
+
 ## Run locally
 
 Use Node.js 24 and npm. Run these commands from the project root.
@@ -27,6 +29,10 @@ Open the local URL printed by Vite. Visit **Settings** and check for **Ready for
 3. Run **Deploy Vocat to GitHub Pages** from **Actions** or push a new commit to `main`.
 
 [The workflow](.github/workflows/deploy.yml) installs dependencies, runs unit tests, builds, and publishes `dist/`. Relative assets, manifest URLs and service-worker scope let the same build run at the site root or under a repository path such as `/Vocat/`. No backend or deploy-time Gemini key is required. For manual deployment, serve the contents of `dist/` over HTTPS. Opening the HTML directly from disk will not run the PWA.
+
+### Favicons and social previews
+
+The static HTML includes Open Graph and X card metadata. If you deploy a fork or change domains, update the absolute site and image URLs in `index.html`. The favicon files and [1200 × 630 share card](public/social-preview.png) are committed so deployment needs no browser. To regenerate them from the existing illustrations and [share card layout](scripts/social.html), install Playwright Chromium and run `npm run brand`.
 
 ## Study plan
 
