@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { downloadPack, parsePack } from '../src/transfer.ts'
+import en from '../src/locales/en.ts'
+import vi from '../src/locales/vi.ts'
 
 const card = {
   id: 'original-card', term: '猫', meaning: 'cat', reading: 'neko', example: '猫です。',
@@ -11,6 +13,18 @@ const pack = {
   cards: [card],
 }
 const asPack = (value: unknown) => parsePack(JSON.stringify(value), 'Animals.json')
+
+test('the prompt guide examples import with the displayed language pair and card fields', () => {
+  for (const [locale, { packPrompt }] of Object.entries({ en, vi })) {
+    const example = packPrompt.slice(packPrompt.indexOf('{'))
+    const imported = parsePack(example, 'pack.json')
+    assert.equal(imported.language, 'ja-JP')
+    assert.equal(imported.translation, locale)
+    assert.equal(imported.cards.length, 1)
+    const [{ id, ...card }] = imported.cards
+    assert.deepEqual(card, JSON.parse(example).cards[0])
+  }
+})
 
 test('JSON imports regenerate IDs, allow only vocabulary fields and canonicalize locales', () => {
   const original = { ...card, due: 0, reviews: 3 }

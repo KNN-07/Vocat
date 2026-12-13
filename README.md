@@ -86,6 +86,8 @@ Preferences use localStorage. IndexedDB holds packs, attached media, schedules a
 
 Drop one or more files onto **Home** or **Word packs**, or select **Import** to choose files. Each valid file creates a separate pack in the selected folder. If any files fail, Vocat lists them by name so you can retry just those files.
 
+To create a pack with an AI assistant, choose **Prompt guide** beside **New pack**. Edit the first line to set the topic, level, languages and number of cards. Select **Copy prompt** and paste it into the assistant. Download the resulting JSON file or save the raw reply as `pack.json`. Review the cards for accuracy and import the file.
+
 - **JSON** exports a portable pack with embedded media. Import creates new IDs. Exports exclude review history, preferences and API keys.
 - **CSV and TSV** accept the columns below with or without a header. The final two are optional. The importer also recognizes Vietnamese headers `Từ,Nghĩa,Cách đọc,Ví dụ`. Files default to English → Vietnamese. Use **Edit pack** to change the languages.
 - **Images** attached in the editor can be up to 15 MiB. Vocat scales them to fit 1024 × 1024 and requests WebP compression. Each embedded image is limited to 5 MiB after compression or on JSON import.

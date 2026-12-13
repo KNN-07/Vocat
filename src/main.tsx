@@ -12,7 +12,7 @@ import { dailyQueue, dateKey, streak } from './study'
 import { downloadPack } from './transfer'
 import { Dashboard } from './Dashboard'
 import { Stats } from './Stats'
-import { Modal, PackForm, WordForm } from './Forms'
+import { Modal, PackForm, PromptGuide, WordForm } from './Forms'
 import { Settings, readPreferences, type Preferences } from './Settings'
 import { PackView } from './PackView'
 import { Flashcards } from './Flashcards'
@@ -24,7 +24,7 @@ import './style.css'
 
 type Page = 'home' | 'packs' | 'progress'
 type Popup =
-  | { type: 'settings' | 'language' }
+  | { type: 'settings' | 'language' | 'guide' }
   | { type: 'pack', pack?: Pack }
   | { type: 'folder', folder?: Folder, initialPack?: Pack }
   | { type: 'deleteFolder', folder: Folder }
@@ -168,6 +168,7 @@ function App({ initial }: { initial: Initial }) {
 
   function dialog(p: Popup) {
     switch (p.type) {
+      case 'guide': return { title: t.promptGuide, body: <PromptGuide/> }
       case 'language': return { title: t.language, body: <div className="stack">
         {Object.entries(locales).map(([locale,name]) => <button key={locale} className="secondary" lang={locale}
           onClick={() => saveSettings({ ...prefs, locale: locale as Locale })}>{name}{locale === prefs.locale && <Check/>}</button>)}
@@ -242,7 +243,7 @@ function App({ initial }: { initial: Initial }) {
           edit={word => open({type:'word',pack:active,word})} remove={word => open({type:'delete',pack:active,word})}/> :
           page === 'progress' ? <Stats {...common} openPack={pack => navigate('packs', pack)}/> :
           <Dashboard key={page} {...common} organization={{folders, selected, select, edit: folder => open({type:'folder',folder})}} queue={queue} home={page === 'home'} start={() => queue.length ? begin(queue) : navigate('packs')}
-            create={() => open({type:'pack'})} importPacks={popup ? undefined : importPacks} open={p => navigate('packs',p)}
+            create={() => open({type:'pack'})} guide={() => open({type:'guide'})} importPacks={popup ? undefined : importPacks} open={p => navigate('packs',p)}
             menu={pack => open({type:'menu',pack})}/>}
     </main>
     {modal && <Modal key={popup!.type} title={modal.title} close={() => open()}>

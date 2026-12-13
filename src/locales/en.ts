@@ -58,6 +58,37 @@ export default {
   return: 'Back to home', browse: 'Browse packs', hint: 'Think of the meaning, then reveal the answer.',
   practiceMode: 'Practice only · Your schedule stays the same.', scheduled: 'Next review', new: 'New', now: 'Due now',
   fromFile: 'Import word packs', dropFiles: 'Drop JSON, CSV or TSV files here', choose: 'Choose files',
+  promptGuide: 'Prompt guide', copyPrompt: 'Copy prompt', copied: 'Copied!',
+  manualCopy: 'Automatic copying failed. Copy the selected text manually.',
+  promptHelp: 'Edit the first line to describe the pack you want. Copy the prompt and paste it into your AI assistant.',
+  promptImport: 'Download the .json file or save the reply as pack.json. Check the cards, then drop the file into Vocat or choose Import.',
+  packPrompt: `Create a Vocat pack of 20 beginner Japanese words for train travel, with meanings in English.
+
+Give me one downloadable UTF-8 .json file. If you cannot create a file, reply with just the JSON object. Omit Markdown, comments and explanations.
+
+Use the exact keys in the example below. Adapt the content and language codes to my request.
+
+- Give the pack a short name (1–80 characters). Use BCP 47 tags for language (words) and translation (meanings). Set cover to "study".
+- Fill cards with the requested number of distinct words or phrases. Each card needs a term in its original script (1–200 characters) and a concise meaning (1–500 characters).
+- For non-Latin scripts, add a romanized reading (up to 200 characters). Otherwise omit reading.
+- Give each card a natural example sentence and its translation in one string (up to 1000 characters).
+
+Check that the file parses as a single JSON object and the card count is correct. Here is a one-card example.
+
+{
+  "name": "Train travel",
+  "language": "ja-JP",
+  "translation": "en",
+  "cover": "study",
+  "cards": [
+    {
+      "term": "駅",
+      "meaning": "train station",
+      "reading": "eki",
+      "example": "駅はどこですか。 — Where is the station?"
+    }
+  ]
+}`,
   importing: 'Importing…', packsImported: '{n} packs imported',
   importInfo: 'Each file creates a separate pack. Use Vocat JSON or a CSV or TSV with columns for word, meaning, pronunciation and example. The last two are optional.',
   importError: 'Could not read that pack. Check the file format and try again.',

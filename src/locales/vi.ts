@@ -58,6 +58,37 @@ export default {
   return: 'Về trang chủ', browse: 'Xem bộ từ', hint: 'Hãy thử nhớ nghĩa của từ trước khi xem đáp án.',
   practiceMode: 'Luyện tập tự do · Lịch ôn không thay đổi.', scheduled: 'Lần ôn tiếp theo', new: 'Mới', now: 'Đến hạn',
   fromFile: 'Nhập bộ từ', dropFiles: 'Thả tệp JSON, CSV hoặc TSV vào đây', choose: 'Chọn tệp',
+  promptGuide: 'Mẫu lệnh AI', copyPrompt: 'Sao chép mẫu lệnh', copied: 'Đã sao chép!',
+  manualCopy: 'Không thể tự động sao chép. Hãy sao chép phần văn bản đã chọn.',
+  promptHelp: 'Sửa dòng đầu tiên để mô tả bộ từ bạn muốn tạo. Sao chép toàn bộ mẫu lệnh rồi dán vào trợ lý AI của bạn.',
+  promptImport: 'Tải tệp .json về hoặc lưu câu trả lời thành pack.json. Kiểm tra các thẻ rồi thả tệp vào Vocat hoặc chọn Nhập tệp.',
+  packPrompt: `Tạo một bộ từ Vocat gồm 20 từ tiếng Nhật sơ cấp về chủ đề đi tàu, kèm nghĩa tiếng Việt.
+
+Hãy tạo một tệp .json mã hóa UTF-8 để tôi tải về. Nếu không thể tạo tệp, chỉ trả về đối tượng JSON. Bỏ qua Markdown, chú thích và lời giải thích.
+
+Giữ nguyên tên các trường như trong ví dụ bên dưới. Điều chỉnh nội dung và mã ngôn ngữ theo yêu cầu của tôi.
+
+- Đặt tên bộ từ ngắn gọn (1–80 ký tự). Dùng mã BCP 47 cho language (ngôn ngữ của từ) và translation (ngôn ngữ của nghĩa). Đặt cover là "study".
+- Mảng cards phải có đủ số từ hoặc cụm từ yêu cầu, không trùng lặp. Mỗi thẻ cần có term viết bằng chữ gốc (1–200 ký tự) và meaning giải nghĩa ngắn gọn (1–500 ký tự).
+- Nếu từ dùng hệ chữ khác chữ Latinh, thêm phiên âm Latinh vào reading (tối đa 200 ký tự). Nếu không, bỏ qua reading.
+- Trong example, viết một câu ví dụ tự nhiên và bản dịch trong cùng một chuỗi (tối đa 1000 ký tự).
+
+Kiểm tra tệp chứa đúng một đối tượng JSON hợp lệ và đủ số thẻ. Dưới đây là ví dụ với một thẻ.
+
+{
+  "name": "Đi tàu",
+  "language": "ja-JP",
+  "translation": "vi",
+  "cover": "study",
+  "cards": [
+    {
+      "term": "駅",
+      "meaning": "nhà ga",
+      "reading": "eki",
+      "example": "駅はどこですか。 — Nhà ga ở đâu?"
+    }
+  ]
+}`,
   importing: 'Đang nhập…', packsImported: 'Đã nhập {n} bộ từ',
   importInfo: 'Mỗi tệp tạo một bộ từ riêng. Dùng tệp JSON của Vocat hoặc tệp CSV, TSV với các cột theo thứ tự từ, nghĩa, cách đọc, ví dụ. Hai cột cuối không bắt buộc.',
   importError: 'Không đọc được bộ từ. Kiểm tra định dạng tệp rồi thử lại.',

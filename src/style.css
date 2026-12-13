@@ -83,7 +83,7 @@ nav button[aria-current] svg { fill: #ffdac1 }
 .heroCopy p { margin: 10px 0 25px; font-size: 19px; color: #73533e; font-weight: 680 }
 .start { padding: 15px 26px; gap: 18px; font-size: 18px; min-height: 53px; border-radius: 17px; box-shadow: 0 4px #da5720 }
 .start svg { width: 22px; height: 22px }
-.sectionHead { margin-bottom: 21px }
+.sectionHead { margin-bottom: 21px; flex-wrap: wrap }
 .hero + .sectionHead { margin-top: 35px }
 .grid { display: grid; gap: 22px; grid-template-columns: repeat(3, minmax(0,1fr)) }
 .panel, .pack, .empty { border: 1px solid var(--line); background: var(--panel); border-radius: 23px; box-shadow: var(--shadow) }
@@ -129,6 +129,8 @@ body:has(dialog[open]) { overflow: hidden }
 .modalTitle { margin-bottom: 18px; gap: 20px }
 .modalTitle h2 { font-size: 26px }
 .modalTitle button { background: #f7f1e9 }
+dialog:has(.promptGuide) { width: min(640px, 93vw) }
+.promptGuide textarea { height: clamp(175px, 42dvh, 400px); margin: 0; line-height: 1.5; padding: 14px; background: #fffbf5 }
 fieldset { padding: 0; border: 0; min-width: 0 }
 label, legend { font-size: 15px; font-weight: 800; display: block }
 legend { margin-bottom: 8px }
@@ -284,7 +286,9 @@ label + .hint, .fields + .hint { margin-top: -8px }
   .primary, .secondary { min-height: 41px; font-size: 14px; padding-inline: 13px; gap: 6px }
   .start { gap: 12px; font-size: 16px; padding-inline: 18px }
   .primary svg, .secondary svg { width: 18px; height: 18px }
-  .sectionHead { margin-bottom: 17px }
+  .sectionHead { margin-bottom: 17px; row-gap: 10px }
+  .sectionHead .row { width: 100% }
+  .sectionHead .row button { flex: auto }
   .hero + .sectionHead { margin-top: 23px }
   .goal { flex-wrap: wrap; margin-top: 20px; gap: 12px; padding: 20px }
   .week { width: 100%; padding: 16px 0 0; margin: 4px 0 0; border: 0; border-top: 1px solid var(--line) }
@@ -321,9 +325,8 @@ label + .hint, .fields + .hint { margin-top: -8px }
   .packMeta { margin-inline: 18px; font-size: 15px }
   .packButton { padding-bottom: 15px }
   .packMeta .due { font-size: 14px; padding: 5px 10px }
-  .sectionHead { gap: 4px; flex-wrap: wrap; row-gap: 10px }
   .sectionHead h2 { font-size: clamp(19px, 5.3vw, 24px) }
-  .sectionHead button { padding-inline: 10px; font-size: 13px; min-height: 37px; border-radius: 12px; gap: 4px }
+  .sectionHead button { padding-inline: 6px; font-size: 13px; min-height: 40px; border-radius: 12px; gap: 4px }
   .sectionHead .row { gap: 7px }
   .sectionHead svg { width: 15px; height: 15px }
   .goal { padding: 16px }
@@ -332,9 +335,10 @@ label + .hint, .fields + .hint { margin-top: -8px }
   .grades { gap: 6px }
   .grades button { font-size: 14px }
 }
+@media (max-width: 390px) {
+  .sectionHead svg { display: none }
+}
 @media (max-width: 370px) {
-  .sectionHead h2 { width: 100% }
-  .sectionHead .row, .sectionHead .row button { flex: 1 }
   .tools .icon { width: 32px }
   .streak { font-size: 12px }
   .heroCopy { padding-inline: 14px }

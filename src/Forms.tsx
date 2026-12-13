@@ -1,6 +1,6 @@
 import { BannerPreview } from './Banner'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Check, ImagePlus, Music2, Volume2, X } from 'lucide-react'
+import { Check, Copy, ImagePlus, Music2, Volume2, X } from 'lucide-react'
 import { useLanguage, mediaError, mediaLimits } from './i18n'
 import { audioData, compress, pronounce, silence } from './media'
 import type { Folder, Pack, Word } from './types'
@@ -30,6 +30,38 @@ function ChooseLanguage({ title, initial, name }: { title: string, initial: stri
       <option value="">{t.other}</option>
     </select></label>
     {!code && <label>{t.code}<input name={name} required defaultValue={languages.includes(initial) ? '' : initial}/></label>}
+  </div>
+}
+
+export function PromptGuide() {
+  const { t } = useLanguage()
+  const [prompt, setPrompt] = useState(t.packPrompt)
+  const [status, setStatus] = useState<'ready' | 'copied' | 'manual'>('ready')
+  const editor = useRef<HTMLTextAreaElement>(null)
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(prompt)
+      setStatus('copied')
+    } catch {
+      editor.current?.focus()
+      editor.current?.select()
+      setStatus('manual')
+    }
+  }
+
+  return <div className="stack promptGuide">
+    <p>{t.promptHelp}</p>
+    <textarea ref={editor} aria-label={t.promptGuide} value={prompt} spellCheck={false} onChange={e => {
+      setPrompt(e.target.value)
+      setStatus('ready')
+    }}/>
+    <button className="primary" disabled={!prompt.trim()} onClick={copy}>
+      {status === 'copied' ? <Check/> : <Copy/>}
+      <span aria-live="polite">{status === 'copied' ? t.copied : t.copyPrompt}</span>
+    </button>
+    {status === 'manual' && <p role="alert" className="error">{t.manualCopy}</p>}
+    <p className="hint">{t.promptImport}</p>
   </div>
 }
 

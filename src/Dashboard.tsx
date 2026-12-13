@@ -1,7 +1,7 @@
 import { FolderBar, type FolderControls } from './Folders'
 import { containingFolder } from './folders'
 import { PackCover } from './Banner'
-import { ArrowRight, Check, Ellipsis, FolderPlus, Pencil, Plus, Search, Upload, Layers, Clock3, Target } from 'lucide-react'
+import { ArrowRight, Check, Ellipsis, FolderPlus, Pencil, Plus, Search, Sparkles, Upload, Layers, Clock3, Target } from 'lucide-react'
 import { useState } from 'react'
 import { format, useLanguage } from './i18n'
 import type { Pack, Progress, StudyItem } from './types'
@@ -10,11 +10,11 @@ import { ImportPacks } from './ImportPacks'
 
 type DashboardProps = {
   organization: FolderControls, home: boolean, packs: Pack[], queue: StudyItem[], progress: Progress, goal: number, today: Date,
-  start: () => void, create: () => void, importPacks?: (packs: Pack[]) => Promise<void>, settings: () => void,
+  start: () => void, create: () => void, guide: () => void, importPacks?: (packs: Pack[]) => Promise<void>, settings: () => void,
   open: (p: Pack) => void, menu: (p: Pack) => void
 }
 
-export function Dashboard({ organization, home, packs, queue, progress, goal, today, start, create, importPacks, settings, open, menu }: DashboardProps) {
+export function Dashboard({ organization, home, packs, queue, progress, goal, today, start, create, guide, importPacks, settings, open, menu }: DashboardProps) {
   const { t } = useLanguage()
   const [importing, setImporting] = useState(false)
   const [search, setSearch] = useState('')
@@ -43,6 +43,7 @@ export function Dashboard({ organization, home, packs, queue, progress, goal, to
       <h2>{home ? t.myPacks : t.packs}</h2>
       <div className="row">
         <button className="secondary" onClick={() => setImporting(true)}><Upload/>{t.import}</button>
+        <button className="secondary" onClick={guide} aria-haspopup="dialog"><Sparkles/>{t.promptGuide}</button>
         <button className="primary" onClick={create}><Plus/>{t.newPack}</button>
       </div>
     </div>
