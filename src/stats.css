@@ -1,0 +1,107 @@
+.stats {
+  --mint: #5eb493;
+  --lilac: #d6c9f4;
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.stats .panel { padding: 23px 25px; min-width: 0 }
+.stats h3 { display: flex; align-items: center; gap: 9px; line-height: 1.3 }
+.stats h3 svg { color: var(--accent); width: 22px; height: 22px }
+.stats output { color: var(--accent); font-size: 14px; font-weight: 850 }
+.activityPanel .between { flex-wrap: wrap; gap: 8px }
+.periods { display: flex; gap: 2px; padding: 4px; border-radius: 13px; background: #f8f4ee }
+.periods button { font-size: 14px; font-weight: 800; padding: 6px 11px; border-radius: 10px; color: var(--muted) }
+.periods button:hover { color: var(--accent) }
+.periods button[aria-pressed=true] { background: white; color: var(--accent); box-shadow: 0 1px 4px #6b3f1820 }
+.activitySummary, .plotCaption { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: 14px }
+.activitySummary { margin-top: 12px }
+.activitySummary span:first-child { font-weight: 850; color: #564339 }
+.plot { height: 150px; margin: 25px 17px 39px 37px; position: relative }
+.plot > svg { position: absolute; inset: 0; width: 100%; height: 100%; stroke-width: unset; overflow: visible }
+.gridLine, .targetLine { position: absolute; width: 100%; border-top: 1px solid #efeae3; font-size: 12px; color: var(--muted) }
+.gridLine span { position: absolute; white-space: nowrap; right: calc(100% + 10px); transform: translateY(-50%) }
+.targetLine { border-top: 2px dashed var(--mint) }
+.dayDot { position: absolute; background: white; width: 9px; height: 9px; border: 2px solid var(--orange); border-radius: 50%; transform: translate(-50%, -50%) }
+.cursorLine { position: absolute; bottom: 0; border-left: 1px dashed var(--orange) }
+.cursorLine .dayDot { background: var(--orange); border-color: white; box-shadow: 0 0 0 4px #ff843e3b; width: 14px; height: 14px }
+.axisDate { font-size: 12px; position: absolute; transform: translateX(-50%); top: calc(100% + 10px); color: var(--muted); white-space: nowrap }
+.noActivity { position: absolute; inset: 50% auto auto 50%; width: max-content; max-width: 94%; transform: translate(-50%,-50%); padding: 6px; background: var(--panel); text-align: center; font-size: 14px; color: var(--muted) }
+.plot input { position: absolute; inset: -8px; width: calc(100% + 16px); height: calc(100% + 16px); padding: 0; margin: 0; border: none; opacity: 0; cursor: ew-resize }
+.plot:has(input:focus-visible) { outline: 2px solid #2c937b; outline-offset: 7px; border-radius: 4px }
+.plotCaption { justify-content: space-between; border-top: 1px solid var(--line); padding-top: 13px }
+.plotCaption span { display: flex; align-items: center; gap: 6px }
+.plotCaption span::before { content: ''; width: 21px; border-top: 2px dashed var(--mint) }
+.stats .vocabularyPanel { display: flex; flex-direction: column; align-self: stretch }
+.vocabularyPanel h3 svg { color: #8770b3 }
+.vocabularyPanel select { margin: 15px 0; border-color: var(--line); padding: 8px 10px; font-size: 15px; font-weight: 750 }
+.vocabBody { display: flex; flex: 1; gap: 22px; align-items: center; padding: 5px 0 19px }
+.ring { width: 43%; max-width: 164px; padding: 0; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; flex: none }
+.ring > div { width: 76%; aspect-ratio: 1; border-radius: 50%; background: var(--panel); display: flex; align-items: center; justify-content: center; flex-direction: column }
+.ring b { font: 570 32px/1.1 var(--display); letter-spacing: -.015em }
+.ring span { font-size: 13px; color: var(--muted) }
+.ringKey { flex: 1; display: grid; gap: 13px }
+.ringKey div { overflow-wrap: anywhere; display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted) }
+.ringKey b { margin-left: auto; color: #463831; font-size: 16px }
+.ringKey i { width: 11px; height: 11px; border-radius: 50%; background: var(--mint); flex: none }
+.ringKey div:nth-child(2) i { background: var(--orange) }
+.ringKey div:nth-child(3) i { background: var(--lilac) }
+.vocabularyPanel p { border-top: 1px solid var(--line); padding-top: 13px }
+.forecast h3 svg { color: #8770b3 }
+.dueBars { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); margin: 18px 0 14px; gap: 6px }
+.dueBars button { padding: 8px 0; min-width: 0; border-radius: 14px; color: var(--muted); flex-direction: column; justify-content: flex-start; font-size: 13px }
+.dueBars button:hover { background: #faf8fe }
+.dueBars button[aria-pressed=true] { background: #f5f0ff; color: #6745a0 }
+.dueBars b { color: #453932; font-size: 15px }
+.dueBars .column { width: 52%; max-width: 36px; height: 94px; background: #f1eef7; display: flex; align-items: end; border-radius: 10px }
+.dueBars button[aria-pressed=true] .column { background: #e9e2f8 }
+.column span { width: 100%; border-radius: 10px; background: #b59bde }
+.dueBars button[aria-pressed=true] .column span { background: #9171c3 }
+.forecast output { color: #684898 }
+.forecast p { margin-top: 5px }
+.packStats h3 svg { color: #32836c }
+.packStats h3 { margin-bottom: 12px }
+.packStats button { width: 100%; gap: 12px; text-align: left; padding: 14px 0 }
+.packStats button + button { border-top: 1px solid var(--line) }
+.packStats button:hover { color: var(--accent) }
+.packStats button > svg { width: 17px; color: var(--muted) }
+.packStats img { width: 54px; height: 48px; border-radius: 12px; flex: none }
+.packGauge { flex: 1; min-width: 0 }
+.packGauge > span { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+.packGauge b { font-weight: 850; line-height: 1.25 }
+.packGauge small { flex: none }
+.packGauge progress { margin-top: 8px; height: 8px }
+
+@media (max-width: 1000px) {
+  .stats { gap: 16px; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr) }
+  .stats .panel { padding: 19px }
+  .vocabBody { gap: 15px }
+  .ring b { font-size: 26px }
+  .packStats img { width: 44px; height: 42px }
+  .packStats button { gap: 8px }
+}
+@media (max-width: 760px) {
+  .stats { grid-template-columns: minmax(0,1fr); margin-top: 17px }
+  .activityPanel .between { gap: 10px }
+  .stats h3 { font-size: 19px; gap: 6px }
+  .stats h3 svg { width: 19px; height: 19px }
+  .periods button { padding: 5px 8px; font-size: 13px }
+  .plot { margin-left: 29px; margin-right: 15px }
+  .gridLine span { right: calc(100% + 6px) }
+  .axisDate { font-size: 11px }
+  .dueBars { gap: 2px }
+  .dueBars button { font-size: 12px }
+  .vocabBody { justify-content: center; gap: 6% }
+  .ringKey { max-width: 260px }
+}
+@media (max-width: 400px) {
+  .stats .panel { padding: 16px 14px }
+  .ring { width: 40% }
+  .ring b { font-size: 23px }
+  .ringKey div { gap: 5px; font-size: 13px }
+  .activitySummary { gap: 5px 10px; font-size: 13px }
+  .dueBars button { font-size: 11px }
+}

@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="360" height="128" viewBox="0 0 360 128" fill="none">
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#ffd376"/><stop offset="1" stop-color="#ffefbd"/></linearGradient>
+    <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#72baba"/><stop offset="1" stop-color="#86ccbf"/></linearGradient>
+    <g id="cloud">
+      <path fill="#fff5d7" d="M0 13Q0 10 8 10Q12 4 19 7Q27-4 39 4Q42 3 46 5Q51 1 59 7Q66 6 68 10H80Q85 10 85 13Z"/>
+      <path stroke="#fff6dc" stroke-linecap="round" stroke-width="2.2" d="M12 17h10m6 0h6m15-1h21"/>
+    </g>
+    <g id="house">
+      <path fill="#ecaa7c" d="M0 0L11-8L15 1V35H0Z"/>
+      <path fill="#fff3d7" d="M11 0H37V35H11Z"/>
+      <path fill="#ee7b46" d="M0 0L10-8H30L39 0Z"/>
+      <path fill="#c05a3c" d="M0 0L10-8L15 0Z"/>
+      <path fill="#dc6943" d="M19-12H23V-5H19Z"/>
+      <path stroke="#b9533a" stroke-linecap="round" stroke-width="2" d="M-1 0H39"/>
+      <path fill="#926059" d="M4 4H7V11H4ZM15 4H19V11H15ZM28 4H32V11H28ZM15 16H19V23H15ZM28 16H32V23H28Z"/>
+      <path stroke="#fbad61" stroke-width="1.6" d="M13 12H21M26 12H34M13 24H21M26 24H34"/>
+      <path stroke="#faae62" stroke-linecap="round" stroke-width="1.1" d="M15-6L18-2M25-6L28-2M30-5L32-2"/>
+    </g>
+    <g id="villa">
+      <path fill="#eaa06a" d="M0 0H17V40H0Z"/>
+      <path fill="#fff9e5" d="M15 0H55V40H15Z"/>
+      <path fill="#ea713e" d="M-2 0L7-8H49L58 0Z"/>
+      <path fill="#b95439" d="M-2 0L7-8L15 0Z"/>
+      <path stroke="#b4563f" stroke-linecap="round" stroke-width="2" d="M-2 0H58"/>
+      <path stroke="#f9a255" stroke-width="1.3" d="M32-7L36-1M18-7L22-1M39-7L43-1M24-7L28-1M45-7L49-1"/>
+      <path fill="#754e4c" d="M5 6H9V15H5ZM20 15V8A3 3 0 0 1 26 8V15ZM32 15V8A3 3 0 0 1 38 8V15ZM44 15V8A3 3 0 0 1 50 8V15ZM29 40V28A6 6 0 0 1 41 28V40ZM20 24H25V31H20ZM45 24H50V31H45Z"/>
+      <path stroke="#9f6451" stroke-width="1.2" d="M18 11H52M18 16H52M19 11V16M29 11V16M41 11V16M51 11V16"/>
+      <path stroke="#f9b869" stroke-width="2" d="M18 18H52M18 32H27M43 32H52"/>
+    </g>
+    <g id="cypress">
+      <path fill="#446e64" d="M0 0Q-12 0-6-33Q-1-67 4-44Q12-1 0 0"/>
+      <path fill="#89a965" d="M-4-5Q-12-16-3-46Q1-57 2-43L1-25L-2-23L-2-14Z"/>
+    </g>
+    <g id="orange">
+      <circle r="13" fill="#da5823"/>
+      <circle cx="1" cy="-1" r="12" fill="#ff912d"/>
+      <path fill="#ffb83e" d="M-10-3Q-6-15 4-12Q15-8 11 3Q8-4 1-5Q-6-5-10-3"/>
+      <path stroke="#ffe59c" stroke-width="2.3" stroke-linecap="round" d="M-6-5l2-2M-1-8h.2"/>
+      <path fill="#526645" d="M1-10Q-3-10-3-13L-1-12L-2-17H0V-12L4-13Q3-10 1-10"/>
+    </g>
+    <g id="leaf">
+      <path fill="#437c59" d="M0 0Q2-18 25-13Q18 5 0 0"/>
+      <path fill="#78a755" d="M0 0Q2-18 25-13Q14-9 0 0"/>
+    </g>
+    <g id="sprig">
+      <use xlink:href="#leaf" transform="rotate(70)"/>
+      <use xlink:href="#leaf" transform="rotate(-18)"/>
+      <use xlink:href="#leaf" transform="rotate(-56) scale(.85)"/>
+      <use xlink:href="#leaf" transform="rotate(-129)"/>
+      <use xlink:href="#leaf" transform="rotate(212) scale(.84)"/>
+      <use xlink:href="#leaf" transform="rotate(144) scale(.76)"/>
+    </g>
+    <g id="flower">
+      <path fill="#fff8ca" d="M0-3C1-12 9-5 4-2C13-4 10 6 4 2C8 10-2 10 0 4C-5 11-10 3-4 1C-11 1-6-8 0-3"/>
+      <circle r="2.3" fill="#ffaf36"/>
+    </g>
+  </defs>
+  <path fill="url(#gold)" d="M0 0H360V128H0Z"/>
+  <circle cx="107" cy="45" r="24" fill="#fff19e"/>
+  <circle cx="107" cy="45" r="20.5" fill="#fffbda"/>
+  <use xlink:href="#cloud" transform="translate(3 14) scale(1.03)"/>
+  <use xlink:href="#cloud" transform="translate(90 44) scale(.92)"/>
+  <use xlink:href="#cloud" transform="translate(207 23) scale(1.15)"/>
+  <path stroke="#fff8cd" stroke-linecap="round" stroke-width="2.4" d="M69 39h13m5 0h5m33-22h17m7 0h7m83 32h21m4 0h4M47 51h13m5 0h4"/>
+  <path stroke="#c47c4b" stroke-linecap="round" stroke-width="1.75" d="M150 32q5 0 7 4q1-4 6-5m-24 9q4-1 6 2q0-3 4-4m20-16q4 0 5 3q1-4 5-4"/>
+  <path fill="#edaf77" d="M0 42Q23 41 52 55Q57 53 79 62Q90 61 106 70Q123 65 132 66Q159 60 162 63Q183 52 210 55Q228 49 236 53Q272 38 294 45Q326 27 360 44V89H0Z"/>
+  <path fill="#cd8d6c" d="M0 50Q39 52 52 65Q89 68 116 78Q124 70 139 71Q152 63 181 67Q217 57 247 60Q271 49 291 53Q324 36 360 40V87H0Z"/>
+  <path fill="#bb7960" d="M0 59Q33 58 55 72Q76 67 105 81Q126 74 150 77Q181 61 205 69Q251 53 291 59Q325 45 360 49V92H0Z"/>
+  <path fill="url(#sea)" d="M0 79H196V128H0Z"/>
+  <path fill="#ffe3a0" d="M67 79H145L117 81H128L111 84H92L101 82H85Z"/>
+  <path stroke="#fff8cf" stroke-linecap="round" stroke-width="1.65" d="M67 85h20m7 3h13m-30 4h20m5 0h3m-12 5h10m-39 4h9m6 0h5m-32 5h12m11 5h15"/>
+  <path fill="#926e51" d="M83 128Q98 104 137 97Q159 74 179 76Q255 52 325 74L365 129Z"/>
+  <use xlink:href="#cypress" transform="translate(176 91) scale(.88)"/>
+  <use xlink:href="#cypress" transform="translate(162 93) scale(.69)"/>
+  <use xlink:href="#cypress" transform="translate(245 90) scale(.85)"/>
+  <use xlink:href="#cypress" transform="translate(255 92) scale(.67)"/>
+  <use xlink:href="#house" transform="translate(138 81) scale(.83)"/>
+  <use xlink:href="#house" transform="translate(246 78) scale(1.05)"/>
+  <g transform="translate(207 0)">
+    <path stroke="#794d3e" stroke-width="1.6" stroke-linecap="round" d="M0 11V23M-3 15H3"/>
+    <path fill="#fcf1cf" d="M-14 39H14V100H-14Z"/>
+    <path fill="#f3aa63" d="M-14 38H-6V97H-14Z"/>
+    <path fill="#d36a35" d="M-14 36A14 15 0 0 1 14 36Z"/>
+    <path fill="#f08936" d="M-7 36Q-6 20 0 21Q6 20 7 36Z"/>
+    <path fill="#ffd892" d="M-14 38H14V42H-14ZM-14 61H14V65H-14Z"/>
+    <path stroke="#ac503b" stroke-width="2.6" stroke-linecap="round" d="M-16 37H16M-16 60H16"/>
+    <path fill="#914f3b" d="M-13 56V47Q-11 42-9 47V56ZM-2 56V48A5 5 0 0 1 8 48V56Z"/>
+    <path fill="#eda852" d="M2 45H4V48Q6 48 6 51L7 53H-1L0 51Q0 48 2 48Z"/>
+    <circle cx="3" cy="54" r="1.1" fill="#eda852"/>
+    <circle cx="3" cy="72" r="5.8" fill="#ce713e"/>
+    <circle cx="3" cy="72" r="4.3" fill="#fff6c9"/>
+    <path stroke="#965f41" stroke-linecap="round" stroke-width="1.25" d="M3 69V72L5 73"/>
+  </g>
+  <use xlink:href="#villa" transform="translate(177 86) scale(.88)"/>
+  <use xlink:href="#house" transform="translate(228 84) scale(.77)"/>
+  <use xlink:href="#villa" transform="translate(273 88)"/>
+  <use xlink:href="#house" transform="translate(104 103) scale(.97)"/>
+  <use xlink:href="#house" transform="translate(142 97) scale(1.05)"/>
+  <use xlink:href="#villa" transform="translate(213 106) scale(1.1)"/>
+  <use xlink:href="#cypress" transform="translate(133 134) scale(.8)"/>
+  <use xlink:href="#cypress" transform="translate(267 129) scale(1.04)"/>
+  <use xlink:href="#house" transform="translate(169 114) scale(1.22)"/>
+  <path stroke="#805637" stroke-linecap="round" stroke-width="7" d="M382 3Q302-6 261 18M310 6Q301 30 276 37M342 4Q324 36 371 60M-5 105Q15 90 21 48M1 124Q46 98 73 103"/>
+  <use xlink:href="#sprig" transform="translate(260 7) scale(.89)"/>
+  <use xlink:href="#sprig" transform="translate(300 3) scale(1.4)"/>
+  <use xlink:href="#sprig" transform="translate(341 7) scale(1.54)"/>
+  <use xlink:href="#sprig" transform="translate(350 47) scale(1.22)"/>
+  <use xlink:href="#sprig" transform="translate(295 32) rotate(-30) scale(1.05)"/>
+  <use xlink:href="#orange" transform="translate(272 29) scale(.77)"/>
+  <use xlink:href="#orange" transform="translate(316 28) rotate(25) scale(1.24)"/>
+  <use xlink:href="#orange" transform="translate(337 51) rotate(-15) scale(.85)"/>
+  <use xlink:href="#leaf" transform="translate(311 13) rotate(151) scale(.94)"/>
+  <use xlink:href="#leaf" transform="translate(309 13) rotate(28) scale(.92)"/>
+  <use xlink:href="#leaf" transform="translate(271 21) rotate(-143) scale(.8)"/>
+  <use xlink:href="#leaf" transform="translate(336 42) rotate(27) scale(.84)"/>
+  <use xlink:href="#flower" transform="translate(291 18) scale(.8)"/>
+  <use xlink:href="#flower" transform="translate(351 21) scale(.95)"/>
+  <use xlink:href="#sprig" transform="translate(7 57) rotate(33) scale(1.24)"/>
+  <use xlink:href="#sprig" transform="translate(12 91) scale(1.52)"/>
+  <use xlink:href="#sprig" transform="translate(54 110) scale(1.1)"/>
+  <use xlink:href="#sprig" transform="translate(91 129) rotate(-12) scale(.85)"/>
+  <use xlink:href="#sprig" transform="translate(15 134) scale(1.8)"/>
+  <use xlink:href="#orange" transform="translate(30 77) rotate(-22) scale(1.07)"/>
+  <use xlink:href="#orange" transform="translate(9 109) scale(1.28)"/>
+  <use xlink:href="#orange" transform="translate(62 117) rotate(-25) scale(.9)"/>
+  <use xlink:href="#leaf" transform="translate(25 63) rotate(12) scale(.92)"/>
+  <use xlink:href="#leaf" transform="translate(55 106) rotate(33) scale(.95)"/>
+  <use xlink:href="#leaf" transform="translate(9 92) rotate(43) scale(.92)"/>
+  <use xlink:href="#flower" transform="translate(38 98) scale(.83)"/>
+  <use xlink:href="#flower" transform="translate(88 122) scale(.76)"/>
+  <use xlink:href="#flower" transform="translate(12 54) scale(.74)"/>
+  <use xlink:href="#sprig" transform="translate(294 124) scale(.88)"/>
+  <use xlink:href="#sprig" transform="translate(336 117) scale(1.54)"/>
+  <use xlink:href="#sprig" transform="translate(368 80) scale(1.05)"/>
+  <use xlink:href="#orange" transform="translate(331 118) scale(.95)"/>
+  <use xlink:href="#flower" transform="translate(351 98)"/>
+  <use xlink:href="#flower" transform="translate(298 119) scale(.8)"/>
+</svg>
