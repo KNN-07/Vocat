@@ -5,7 +5,7 @@ import { useLanguage, mediaError, mediaLimits } from './i18n'
 import { audioData, compress, pronounce, silence } from './media'
 import type { Folder, Pack, Word } from './types'
 
-export function Modal({ title, close, children }: { title: string, close: () => void, children: ReactNode }) {
+export function Modal({ title, close, children, busy }: { title: string, close: () => void, children: ReactNode, busy?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null)
   const { t } = useLanguage()
   useEffect(() => {
@@ -13,8 +13,8 @@ export function Modal({ title, close, children }: { title: string, close: () => 
     el.showModal()
     return () => el.close()
   }, [])
-  return <dialog ref={ref} onCancel={close} aria-labelledby="title">
-    <div className="modalTitle"><h2 id="title">{title}</h2><button className="icon" onClick={close} aria-label={t.close}><X/></button></div>
+  return <dialog ref={ref} onCancel={e => busy ? e.preventDefault() : close()} aria-labelledby="title">
+    <div className="modalTitle"><h2 id="title">{title}</h2><button className="icon" disabled={busy} onClick={close} aria-label={t.close}><X/></button></div>
     {children}
   </dialog>
 }

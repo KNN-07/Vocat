@@ -15,6 +15,7 @@ try {
   const click = name => button(name).click()
   const field = text => page.getByLabel(text, { exact: true })
   const visible = name => page.getByText(name, {exact:true}).first().waitFor()
+  const packFile = (name, text) => ({name, mimeType:'text/plain', buffer:Buffer.from(text)})
   const url = server.resolvedUrls.local[0]
   assert.equal(new URL(url).pathname, '/Vocat/')
   await page.goto(url)
@@ -34,6 +35,11 @@ try {
   await visible('Everyday French')
   await other.getByRole('button', {name:/^Easy/}).click()
   await other.getByText(/Another tab changed/).waitFor({ timeout:5000 })
+  await other.getByRole('button', {name:'Close'}).click()
+  const originalPacks = await other.locator('.packName').allTextContents()
+  await other.locator('main').drop({files:[packFile('A.csv','a,b'), packFile('B.csv','c,d')]})
+  await other.getByRole('dialog').getByText(/Another tab changed/).waitFor({timeout:5000})
+  assert.deepEqual(await other.locator('.packName').allTextContents(), originalPacks)
   await other.close()
   await click('Close')
   await visible('You have 19 cards to review today.')
@@ -284,10 +290,35 @@ try {
   await page.locator('dialog').waitFor({state:'hidden'})
   await click(/^Garden study /)
   assert.deepEqual(await names(), ['Autumn','Spring','Garden'])
+  // Both input paths import a batch in order into the current folder.
+  await field('Search packs or words').fill('Spring')
+  await click('Import')
+  await field('Choose files').setInputFiles([
+    packFile('Summer.CSV','sun,nắng'), packFile('Winter.tsv','snow\ttuyết'),
+  ])
+  await page.locator('dialog').waitFor({state:'hidden'})
+  assert.deepEqual(await names(), ['Summer','Winter','Autumn','Spring','Garden'])
+  await click('Import')
+  await page.locator('.dropZone').drop({files:[
+    packFile('weather.json', JSON.stringify({name:'Weather',language:'en',cards:[]})),
+    packFile('broken.csv','no meaning'),
+    packFile('unsupported.txt', JSON.stringify({name:'Skip',language:'en',cards:[]})),
+    packFile('Plants.csv','tree,cây'),
+  ]})
+  await visible('2 packs imported')
+  await visible('broken.csv')
+  await visible('unsupported.txt')
+  await click('Close')
+  const gardenPacks = ['Weather','Plants','Summer','Winter','Autumn','Spring','Garden']
+  assert.deepEqual(await names(), gardenPacks)
   await context.setOffline(true)
   await page.reload()
   await click(/^Garden study /)
-  assert.deepEqual(await names(), ['Autumn','Spring','Garden'])
+  assert.deepEqual(await names(), gardenPacks)
+  await page.locator('main').drop({files:packFile('Trees.csv','oak,sồi')})
+  await visible('sồi')
+  await click('Back to word packs')
+  assert.deepEqual(await names(), ['Trees', ...gardenPacks])
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 375)
   await click('Word packs')
   await click('Edit folder · Garden study')

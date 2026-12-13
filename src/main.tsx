@@ -1,15 +1,15 @@
 import { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { commit, loadLibrary, StaleLibrary } from './storage'
-import { ChartNoAxesColumn, Check, Download, Flame, FolderInput, House, Languages, LibraryBig, Pencil, Settings as Gear, Trash2, Upload, WifiOff } from 'lucide-react'
-import { format, Language, mediaError, mediaLimits, locales, dictionaries, type Locale } from './i18n'
+import { ChartNoAxesColumn, Check, Download, Flame, FolderInput, House, Languages, LibraryBig, Pencil, Settings as Gear, Trash2, WifiOff } from 'lucide-react'
+import { format, Language, locales, dictionaries, type Locale } from './i18n'
 import type { Folder, Pack, Progress, StudyItem, Word } from './types'
 import { FolderForm, MovePack } from './Folders'
 import { containingFolder, movePack, saveFolder } from './folders'
 import { starters } from './starters'
 import { createScheduler, defaultScheduler, review, type Grade, type Scheduler } from './scheduling'
 import { dailyQueue, dateKey, streak } from './study'
-import { parsePack, downloadPack } from './transfer'
+import { downloadPack } from './transfer'
 import { Dashboard } from './Dashboard'
 import { Stats } from './Stats'
 import { Modal, PackForm, WordForm } from './Forms'
@@ -24,7 +24,7 @@ import './style.css'
 
 type Page = 'home' | 'packs' | 'progress'
 type Popup =
-  | { type: 'settings' | 'language' | 'import' }
+  | { type: 'settings' | 'language' }
   | { type: 'pack', pack?: Pack }
   | { type: 'folder', folder?: Folder, initialPack?: Pack }
   | { type: 'deleteFolder', folder: Folder }
@@ -140,9 +140,15 @@ function App({ initial }: { initial: Initial }) {
       else if (remove && current === pack.id) navigate('packs')
     } catch (err) { setError(err instanceof StaleLibrary ? t.stale : t.storageError) }
   }
-  async function addFile(file: File) {
-    try { await savePack(parsePack(await file.text(), file.name)) }
-    catch (err) { setError(mediaError(t, err, t.importError)) }
+
+  async function importPacks(imported: Pack[]) {
+    const next = [...imported, ...packs]
+    const nextFolders = destination ? folders.map(folder => folder.id === destination
+      ? { ...folder, packIds: [...folder.packIds, ...imported.map(pack => pack.id)] }
+      : folder) : undefined
+    setRevision(await commit(revision, progress, next, nextFolders))
+    setPacks(next)
+    if (nextFolders) setFolders(nextFolders)
   }
 
   async function grade(item: StudyItem, value: Grade) {
@@ -204,15 +210,6 @@ function App({ initial }: { initial: Initial }) {
             savePack({...p.pack, cards: p.pack.cards.filter(c => c.id !== p.word?.id)}) :
             savePack(p.pack, true)}>{t.delete}</button></div>
       </div> }
-      case 'import': return { title: t.fromFile, body: <div className="stack">
-        <p>{t.importInfo}</p>
-        <p className="hint">{mediaLimits(t.importLimits)}</p>
-        <label className="file primary"><Upload/>{t.choose}<input type="file" accept=".json,.csv,.tsv" onChange={e => {
-          const file = e.target.files?.[0]
-          if (file) addFile(file)
-          e.target.value = ''
-        }}/></label>
-      </div> }
       case 'generate': return { title:t.ai, body:<Generate pack={p.pack} apiKey={apiKey} setApiKey={setApiKey}
         add={cards => savePack({...p.pack,cards:[...cards,...p.pack.cards]})}/> }
     }
@@ -245,7 +242,7 @@ function App({ initial }: { initial: Initial }) {
           edit={word => open({type:'word',pack:active,word})} remove={word => open({type:'delete',pack:active,word})}/> :
           page === 'progress' ? <Stats {...common} openPack={pack => navigate('packs', pack)}/> :
           <Dashboard key={page} {...common} organization={{folders, selected, select, edit: folder => open({type:'folder',folder})}} queue={queue} home={page === 'home'} start={() => queue.length ? begin(queue) : navigate('packs')}
-            create={() => open({type:'pack'})} upload={() => open({type:'import'})} open={p => navigate('packs',p)}
+            create={() => open({type:'pack'})} importPacks={popup ? undefined : importPacks} open={p => navigate('packs',p)}
             menu={pack => open({type:'menu',pack})}/>}
     </main>
     {modal && <Modal key={popup!.type} title={modal.title} close={() => open()}>

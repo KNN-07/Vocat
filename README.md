@@ -84,6 +84,8 @@ Deleting a folder returns its packs to **Unfiled** and keeps their cards and stu
 
 Preferences use localStorage. IndexedDB holds packs, attached media, schedules and daily totals in this browser profile. The service worker caches the app shell, fonts, illustrations and scheduling code. A first online load is required. Changing devices, browser profiles or origins creates a separate library. Clearing site data removes local progress and custom content. If another tab changes the library, Vocat blocks stale saves and asks you to reload.
 
+Drop one or more files onto **Home** or **Word packs**, or select **Import** to choose files. Each valid file creates a separate pack in the selected folder. If any files fail, Vocat lists them by name so you can retry just those files.
+
 - **JSON** exports a portable pack with embedded media. Import creates new IDs. Exports exclude review history, preferences and API keys.
 - **CSV and TSV** accept the columns below with or without a header. The final two are optional. The importer also recognizes Vietnamese headers `Từ,Nghĩa,Cách đọc,Ví dụ`. Files default to English → Vietnamese. Use **Edit pack** to change the languages.
 - **Images** attached in the editor can be up to 15 MiB. Vocat scales them to fit 1024 × 1024 and requests WebP compression. Each embedded image is limited to 5 MiB after compression or on JSON import.

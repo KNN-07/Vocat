@@ -6,15 +6,17 @@ import { useState } from 'react'
 import { format, useLanguage } from './i18n'
 import type { Pack, Progress, StudyItem } from './types'
 import { dateKey } from './study'
+import { ImportPacks } from './ImportPacks'
 
 type DashboardProps = {
   organization: FolderControls, home: boolean, packs: Pack[], queue: StudyItem[], progress: Progress, goal: number, today: Date,
-  start: () => void, create: () => void, upload: () => void, settings: () => void,
+  start: () => void, create: () => void, importPacks?: (packs: Pack[]) => Promise<void>, settings: () => void,
   open: (p: Pack) => void, menu: (p: Pack) => void
 }
 
-export function Dashboard({ organization, home, packs, queue, progress, goal, today, start, create, upload, settings, open, menu }: DashboardProps) {
+export function Dashboard({ organization, home, packs, queue, progress, goal, today, start, create, importPacks, settings, open, menu }: DashboardProps) {
   const { t } = useLanguage()
+  const [importing, setImporting] = useState(false)
   const [search, setSearch] = useState('')
   const query = search.trim().toLowerCase()
   const { folders, selected } = organization
@@ -40,7 +42,7 @@ export function Dashboard({ organization, home, packs, queue, progress, goal, to
     <div className="sectionHead">
       <h2>{home ? t.myPacks : t.packs}</h2>
       <div className="row">
-        <button className="secondary" onClick={upload}><Upload/>{t.import}</button>
+        <button className="secondary" onClick={() => setImporting(true)}><Upload/>{t.import}</button>
         <button className="primary" onClick={create}><Plus/>{t.newPack}</button>
       </div>
     </div>
@@ -69,6 +71,10 @@ export function Dashboard({ organization, home, packs, queue, progress, goal, to
     </div>
     {!visible.length && <div className="empty">{empty}</div>}
     {home && <Goal progress={progress} today={today} goal={goal} settings={settings}/>}
+    {importPacks && <ImportPacks visible={importing} setVisible={setImporting} open={open} save={async imported => {
+      await importPacks(imported)
+      setSearch('')
+    }}/>}
   </>
 }
 
