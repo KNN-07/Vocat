@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import { commit, loadLibrary, StaleLibrary } from './storage'
-import { ChartNoAxesColumn, Check, Download, Flame, FolderInput, House, Languages, LibraryBig, Pencil, Settings as Gear, Trash2, WifiOff } from 'lucide-react'
+import { ChartNoAxesColumn, Check, Download, Flame, FolderInput, House, Languages, LibraryBig, MessagesSquare, Pencil, Settings as Gear, Trash2, WifiOff } from 'lucide-react'
 import { format, Language, locales, dictionaries, type Locale } from './i18n'
 import type { Folder, Pack, Progress, StudyItem, Word } from './types'
 import { FolderForm, MovePack } from './Folders'
@@ -16,19 +16,20 @@ import { Modal, PackForm, PromptGuide, WordForm } from './Forms'
 import { Settings, readPreferences, type Preferences } from './Settings'
 import { PackView } from './PackView'
 import { Flashcards } from './Flashcards'
-import { Generate } from './Generate'
+import { Chat, useChat } from './Chat'
 import '@fontsource-variable/nunito'
 import '@fontsource-variable/fredoka'
 import '@fontsource/noto-sans-jp/japanese-500.css'
 import './style.css'
+import './chat.css'
 
-type Page = 'home' | 'packs' | 'progress'
+type Page = 'home' | 'packs' | 'progress' | 'chat'
 type Popup =
   | { type: 'settings' | 'language' | 'guide' }
   | { type: 'pack', pack?: Pack }
   | { type: 'folder', folder?: Folder, initialPack?: Pack }
   | { type: 'deleteFolder', folder: Folder }
-  | { type: 'menu' | 'generate' | 'move', pack: Pack }
+  | { type: 'menu' | 'move', pack: Pack }
   | { type: 'word' | 'delete', pack: Pack, word?: Word }
 type Session = { items: StudyItem[], practice: boolean }
 type Initial = { scheduler: Scheduler, folders: Folder[], revision: number, packs: Pack[], progress: Progress, preferences: Preferences }
@@ -53,7 +54,7 @@ function App({ initial }: { initial: Initial }) {
   const [session, setSession] = useState<Session>()
   const [error, setError] = useState('')
   const [install, setInstall] = useState<InstallPrompt>()
-  const [apiKey, setApiKey] = useState('')
+  const assistant = useChat()
   const [now, setNow] = useState(Date.now)
   const [online, setOnline] = useState(navigator.onLine)
   const t = dictionaries[prefs.locale]
@@ -89,7 +90,8 @@ function App({ initial }: { initial: Initial }) {
     open()
     if (destination !== 'packs') select('all')
     setPage(destination)
-    setCurrent(pack?.id || '')
+    if (destination === 'chat' && active) assistant.selectPack(active.id)
+    setCurrent(destination === 'chat' ? '' : pack?.id || '')
     setSession(undefined)
     setNow(Date.now())
     window.scrollTo(0, 0)
@@ -131,6 +133,7 @@ function App({ initial }: { initial: Initial }) {
       setRevision(await commit(revision, cleaned, next, nextFolders === folders ? undefined : nextFolders))
       setFolders(nextFolders)
       setPacks(next)
+      if (remove) assistant.forgetPack(pack.id)
       setProgress(cleaned)
       open()
       if (!found) {
@@ -211,13 +214,11 @@ function App({ initial }: { initial: Initial }) {
             savePack({...p.pack, cards: p.pack.cards.filter(c => c.id !== p.word?.id)}) :
             savePack(p.pack, true)}>{t.delete}</button></div>
       </div> }
-      case 'generate': return { title:t.ai, body:<Generate pack={p.pack} apiKey={apiKey} setApiKey={setApiKey}
-        add={cards => savePack({...p.pack,cards:[...cards,...p.pack.cards]})}/> }
     }
   }
 
   const modal = popup && dialog(popup)
-  const tabs = [['home', House], ['packs', LibraryBig], ['progress', ChartNoAxesColumn]] as const
+  const tabs = [['home', House], ['packs', LibraryBig], ['progress', ChartNoAxesColumn], ['chat', MessagesSquare]] as const
   return <Language.Provider value={prefs.locale}>
     <header><div className="wrap headInner">
       <button aria-label="Vocat" className="logo" onClick={() => navigate('home')}><img src="./cat.svg" alt=""/>Vocat</button>
@@ -233,8 +234,16 @@ function App({ initial }: { initial: Initial }) {
     </div></header>
     <main className="wrap">
       {session ? <Flashcards {...session} scheduler={scheduler} progress={progress} algorithm={prefs.algorithm} grade={grade} exit={() => navigate(page,active)} home={() => navigate('home')}/> :
+        page === 'chat' ? <Chat {...assistant} packs={packs} create={() => open({type:'pack'})}
+          view={pack => navigate('packs', pack)} add={async (pack, cards) => {
+            const next = packs.map(p => p.id === pack.id ? { ...p, cards: [...cards, ...p.cards] } : p)
+            try {
+              setRevision(await commit(revision, progress, next))
+              setPacks(next)
+            } catch (err) { return err instanceof StaleLibrary ? t.stale : t.storageError }
+          }}/> :
         active ? <PackView pack={active} progress={progress} now={now} back={() => navigate('packs')}
-          menu={() => open({type:'menu',pack:active})} generate={() => open({type:'generate',pack:active})}
+          menu={() => open({type:'menu',pack:active})} chat={() => navigate('chat')}
           start={practice => {
             const planned = queue.filter(item => item.pack.id === active.id)
             const items = planned.length ? planned : dailyQueue([active], progress, prefs.goal + (progress.days[dateKey(today)] ?? 0), now)

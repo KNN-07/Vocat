@@ -28,7 +28,7 @@ Open the local URL printed by Vite. Visit **Settings** and check for **Ready for
 2. Under **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source.
 3. Run **Deploy Vocat to GitHub Pages** from **Actions** or push a new commit to `main`.
 
-[The workflow](.github/workflows/deploy.yml) installs dependencies, runs unit tests, builds, and publishes `dist/`. Relative assets, manifest URLs and service-worker scope let the same build run at the site root or under a repository path such as `/Vocat/`. No backend or deploy-time Gemini key is required. For manual deployment, serve the contents of `dist/` over HTTPS. Opening the HTML directly from disk will not run the PWA.
+[The workflow](.github/workflows/deploy.yml) installs dependencies, runs unit tests, builds, and publishes `dist/`. Relative assets, manifest URLs and service-worker scope let the same build run at the site root or under a repository path such as `/Vocat/`. No backend or deploy-time AI key is required. For manual deployment, serve the contents of `dist/` over HTTPS. Opening the HTML directly from disk will not run the PWA.
 
 ### Favicons and social previews
 
@@ -36,7 +36,7 @@ The static HTML includes Open Graph and X card metadata. If you deploy a fork or
 
 ## Study plan
 
-1. **Add words.** Choose **New pack**, select the languages and a cover, then add words or use **Generate with Gemini**. Existing packs can be edited, exported or removed from their three-dot menu.
+1. **Add words.** Choose **New pack**, select the languages and a cover, then add words or choose **Chat about this pack**. Existing packs can be edited, exported or removed from their three-dot menu.
 2. **Review.** Home starts a session with all overdue cards, oldest first. New words fill the remaining daily goal in rotation across packs. The default goal is 20 ratings. The queue can exceed that goal when reviews come due. The day rolls over at local midnight.
 3. **Recall and rate.** Tap a card or press Space to reveal the answer. Use 1–4 to choose Again, Hard, Good or Easy. Each rating saves immediately. A session works through a snapshot of the queue. Short retries appear on Home when due. Escape closes an active review.
 4. **Track progress.** Progress shows activity over 7, 30 or 90 days and counts distinct studied words per pack. A day with a rating counts toward a streak. Once a pack has no due or new words, **Practice more** allows extra study without changing its schedule.
@@ -103,7 +103,7 @@ Use **Adjust crop** to frame the picture in the live preview. The slider moves t
 
 Use the speaker in the word editor to preview the browser voice. In a pack or review, **Listen** plays the attached recording first. If it is absent or cannot play, Vocat requests speech in the pack’s word language. **Listen to meaning** on a revealed card uses the meaning language.
 
-Vocat selects a matching regional voice when available and can use another voice for the same language. Offline playback uses locally available voices or supported audio attachments. Available voices and codecs vary by browser and device. Online voices may send the spoken text to the device’s speech provider. Pronunciation does not require Gemini.
+Vocat selects a matching regional voice when available and can use another voice for the same language. Offline playback uses locally available voices or supported audio attachments. Available voices and codecs vary by browser and device. Online voices may send the spoken text to the device’s speech provider. Pronunciation works independently of Chat.
 
 ```csv
 term,meaning,reading,example
@@ -111,17 +111,28 @@ flower,hoa,,A yellow flower.
 garden,khu vườn,,The garden is quiet.
 ```
 
-## Optional Gemini generation
+## Chat with a language tutor
 
-Open a pack and select **Generate with Gemini**. Enter a personal [Google AI Studio key](https://aistudio.google.com/apikey), a topic and a count from 1 to 50. A model override is available. Check the preview and deselect unwanted words before saving.
+Open **Chat** and pick a pack, or choose **Chat about this pack** inside a pack. Select **Connect AI** to configure the provider for this tab.
 
-Generation requires internet access and uses the key owner's Google quota. The browser sends the key in a header, the topic, language pair and count directly to Google's Gemini endpoint. Existing cards and media are excluded. The key stays in page memory until reload. A static application cannot hide a shared secret, so never ship a key in source code, environment variables bundled into the frontend, or the public site.
+- **Gemini** uses a personal [Google AI Studio key](https://aistudio.google.com/apikey). Keep the suggested model or enter another Gemini model that supports structured output.
+- **OpenAI compatible** uses Chat Completions. Enter the model ID and the provider’s API key. The default base URL is `https://api.openai.com/v1`. A compatible server can use a versioned base like `https://example.org/api/v1` or the full URL ending in `/chat/completions`. Vocat sends the key as a bearer token. Leave it blank for a server that allows unauthenticated requests.
+
+Use a trusted HTTPS endpoint that allows browser requests from your Vocat origin. HTTP is also accepted on localhost, 127.0.0.1 and [::1]. For example, a local server might use `http://localhost:1234/v1`. Browser network policies can still block the connection. Editing the URL clears the key field. Select the provider button above the conversation to change settings.
+
+Try “Teach me how to order coffee”, then “Make five cards from our conversation” or “Quiz me on those words”. The tutor can propose up to 50 cards per reply. Review the meanings, ask for revisions, and choose **Add selected** to save to the current pack. Existing terms are skipped. Quiz answers give immediate feedback and leave the review schedule unchanged. Interactive cards and quizzes depend on the model following the requested JSON format. Plain text replies also work.
+
+### Chat privacy
+
+The browser sends your messages directly to the selected server using your quota. Requests include the language pair, interface language and up to 12 recent exchanges, including draft cards, selections and quiz answers. **Share words and meanings with AI** also includes the first 50 terms and meanings of the selected pack, or all of them for smaller packs. Turning it off stops attaching the list. Words already mentioned in conversation may still appear in history. Vocat excludes media, review schedules and other packs.
+
+Conversations are separate for each pack, language pair and endpoint. **Clear chat** removes the current local conversation and its drafts. Reloading clears all chats, provider settings and keys. Cards you saved remain in the pack. Only enter personal keys on a trusted copy of Vocat. Never bundle shared secrets in the app.
 
 ## Development guide
 
 - The UI, storage and navigation start in [src/main.tsx](src/main.tsx). [src/study.ts](src/study.ts) builds the daily queue. [src/scheduling.ts](src/scheduling.ts) calculates future intervals.
 - To add a UI language, copy [src/locales/en.ts](src/locales/en.ts), translate the strings and preserve the `{n}` and `{name}` placeholders. Import the dictionary in [src/i18n.ts](src/i18n.ts) and register its code in `locales` and `dictionaries`. Type checking reports missing keys. Pack text stays as authored.
-- [src/transfer.ts](src/transfer.ts) validates imports. [src/media.ts](src/media.ts) handles compression and pronunciation. [src/gemini.ts](src/gemini.ts) implements generation.
+- [src/transfer.ts](src/transfer.ts) validates imports. [src/media.ts](src/media.ts) handles compression and pronunciation. [src/Chat.tsx](src/Chat.tsx) handles conversations and [src/assistant.ts](src/assistant.ts) handles provider requests and validates replies.
 - The offline manifest and cache rules are in [vite.config.ts](vite.config.ts). Bundled dependency notices are in [public/third-party-notices.txt](public/third-party-notices.txt).
 
 ## Verify
@@ -132,4 +143,4 @@ npx playwright install chromium
 npm run test:browser
 ```
 
-The browser test builds the app, serves it under `/Vocat/`, and exercises offline reload, language persistence, Nerd mode, folder management, flashcards, banner crops, attachment limits, audio fallback, generation preview, import, export, editing, deletion and progress in Chromium. It simulates system voices and intercepts the Gemini request with a test fixture. No credentials are required.
+The browser test builds the app, serves it under `/Vocat/`, and exercises offline reload, language persistence, Nerd mode, folder management, flashcards, banner crops, attachment limits, audio fallback, chat, quiz feedback, card drafts, import, export, editing, deletion and progress in Chromium. It simulates system voices and intercepts Gemini and OpenAI-compatible requests with test fixtures. No credentials are required.

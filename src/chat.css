@@ -1,0 +1,83 @@
+.chatPage { max-width: 840px; margin: auto }
+.chatHeading { margin-bottom: 16px }
+.chatHeading h1 { font-size: 34px }
+.connection { max-width: 65%; color: #7653ae }
+.connection span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.chatPanel { display: flex; flex-direction: column; height: max(535px, calc(100dvh - 215px)); overflow: hidden }
+.chatBar { display: flex; align-items: center; gap: 6px; padding: 12px 18px; border-bottom: 1px solid var(--line) }
+.chatBar select { width: auto; max-width: 55%; margin: 0; padding: 8px; font-weight: 800; text-overflow: ellipsis }
+.chatBar span { margin: 0 auto 0 8px }
+.chatLog { overflow-y: auto; flex: 1; padding: 20px 5%; background: #fffdf9; overscroll-behavior: contain }
+.chatLog:focus-visible { outline-offset: -3px }
+.chatIntro { min-height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 10px }
+.chatIntro img { width: 70px; margin-bottom: 4px }
+.chatIntro .hint { font-size: 16px }
+.starters, .followUp { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 13px }
+.starters { justify-content: center }
+.starters svg { color: #835db0 }
+.starters button:nth-child(2) svg { color: #268067 }
+.starters button:nth-child(3) svg { color: var(--accent) }
+.exchange + .exchange { margin-top: 22px }
+.chatPrompt, .chatReply p { white-space: pre-wrap; line-height: 1.55 }
+.chatPrompt { width: fit-content; max-width: 85%; padding: 10px 16px; background: var(--peach); border-radius: 18px 18px 4px 18px; margin: 0 0 18px auto }
+.chatReply { display: flex; gap: 12px; align-items: start }
+.chatReply > img { width: 34px }
+.chatReply > div { min-width: 0; flex: 1; padding-top: 4px }
+.followUp button { color: #7049a0; background: #f6efff; border-radius: 20px; font-size: 14px; padding: 7px 12px }
+.followUp button:hover { background: #ede0ff }
+.draft, .chatQuiz { padding: 15px; margin-top: 12px; background: white; border: 1px solid var(--line); border-radius: 18px }
+.draftList { max-height: 32dvh; overflow-y: auto; margin: 10px 0; padding: 0 5px }
+.draft label { padding: 10px 0; line-height: 1.55 }
+.draft label + label { border-top: 1px solid var(--line) }
+.draft label > span > small[dir] { display: block; margin-top: 3px }
+.chatQuiz { display: grid; gap: 8px; overflow-wrap: anywhere }
+.chatQuiz b { margin-bottom: 6px }
+.chatQuiz button { padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); justify-content: space-between; text-align: start }
+.chatQuiz button:hover:enabled { background: #fff7eb; border-color: #ffc29f }
+.chatQuiz button:disabled { cursor: default; opacity: 1 }
+.chatQuiz .correct { background: #ddf4e9; color: #21604e }
+.chatQuiz .incorrect { background: #ffede6; color: #963d25 }
+.composer { border-top: 1px solid var(--line); padding: 14px 4% 12px }
+.composer .choice { gap: 8px; align-items: center; font-size: 14px; margin-bottom: 10px }
+.composer input { margin: 0 }
+.composeBox { display: flex; border-radius: 16px; border: 1px solid #dfd4c8; padding: 10px; align-items: end; gap: 7px }
+.composeBox:focus-within { outline: 2px solid #32836c }
+.composeBox textarea { resize: none; border: none; padding: 2px; margin: 0; outline: none; line-height: 1.4 }
+.composeBox button { background: var(--orange); color: white }
+.composeBox button:disabled { cursor: default }
+.composeBox svg { stroke-width: 3 }
+.composer .hint { font-size: 12px; margin-top: 8px; text-align: center }
+.thinking { color: #7653ae }
+@media (min-width: 721px) and (max-width: 970px) {
+  .headInner { grid-template-columns: auto 1fr auto }
+  nav { justify-content: center; gap: 0 }
+  nav button { padding-inline: 8px }
+}
+@media (min-width: 721px) and (max-width: 815px) {
+  nav button { flex-direction: column; padding-block: 5px; gap: 2px; font-size: 13px }
+}
+@media (max-width: 720px) {
+  main:has(.chatPage) { padding-top: 10px; padding-bottom: calc(84px + env(safe-area-inset-bottom)) }
+  .chatPanel { height: max(435px, calc(100dvh - 218px - env(safe-area-inset-bottom))); border-radius: 18px }
+  .chatHeading { margin-bottom: 12px }
+  .chatHeading h1 { font-size: 26px }
+  .chatHeading .connection { padding: 8px 12px; min-height: 38px }
+  .chatBar { padding: 8px 10px; gap: 3px }
+  .chatBar select { flex: 1; max-width: none; font-size: 15px }
+  .chatBar span { display: none }
+  .chatLog { padding: 14px }
+  .chatIntro { gap: 7px }
+  .chatIntro img { width: 49px }
+  .chatIntro h2 { font-size: 23px }
+  .chatIntro .hint { font-size: 14px }
+  .starters { gap: 7px; margin-top: 7px }
+  .starters button { padding: 7px 10px; min-height: 37px; font-size: 13px }
+  .chatReply { gap: 6px }
+  .chatReply > img { width: 24px }
+  .chatReply > div { padding-top: 0 }
+  .draft, .chatQuiz { padding: 10px; margin-left: -30px }
+  .composer { padding-block: 10px }
+  .composer .choice { font-size: 13px }
+  .followUp { gap: 6px }
+  .followUp button { font-size: 13px }
+}

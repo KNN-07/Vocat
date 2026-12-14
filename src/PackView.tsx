@@ -1,16 +1,16 @@
 import { PackCover } from './Banner'
 import { useState, useEffect } from 'react'
-import { ArrowLeft, ArrowRight, Ellipsis, Pencil, Plus, Search, Sparkles, Trash2, Volume2 } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Ellipsis, Pencil, Plus, Search, MessagesSquare, Trash2, Volume2 } from 'lucide-react'
 import { format, useLanguage } from './i18n'
 import { pronounce, silence } from './media'
 import type { Pack, Progress, Word } from './types'
 
 type Props = {
   pack: Pack, progress: Progress, now: number, back: () => void, menu: () => void, start: (practice: boolean) => void,
-  edit: (card?: Word) => void, remove: (card: Word) => void, generate: () => void
+  edit: (card?: Word) => void, remove: (card: Word) => void, chat: () => void
 }
 
-export function PackView({ pack, progress, now, back, menu, start, edit, remove, generate }: Props) {
+export function PackView({ pack, progress, now, back, menu, start, edit, remove, chat }: Props) {
   const { t, locale } = useLanguage()
   const [search, setSearch] = useState('')
   const [error, setError] = useState('')
@@ -32,7 +32,7 @@ export function PackView({ pack, progress, now, back, menu, start, edit, remove,
     <div className="toolbar">
       <div className="search"><Search/><input type="search" value={search} placeholder={t.searchWords} onChange={e => setSearch(e.target.value)}/></div>
       <div className="row">
-        <button className="secondary ai" onClick={generate}><Sparkles/>{t.ai}</button>
+        <button className="secondary ai" onClick={chat}><MessagesSquare/>{t.ai}</button>
         <button className="primary" onClick={() => edit()}><Plus/>{t.add}</button>
       </div>
     </div>
