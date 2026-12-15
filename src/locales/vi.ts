@@ -24,6 +24,8 @@ export default {
   packScope: 'Vốn từ theo bộ từ', noLibrary: 'Thêm bộ từ để bắt đầu theo dõi.',
   today: 'Hôm nay', thisWeek: 'Tuần này', week: '7 ngày qua', reviewed: 'Thẻ đã ôn', learned: 'Từ đã học',
   total: 'Tổng số từ', perPack: 'Tiến độ theo bộ từ', goalHint: 'Số thẻ mỗi ngày', reviews: 'Lượt ôn',
+  general: 'Chung', languageHint: 'Ngôn ngữ của các bộ từ vẫn giữ nguyên.',
+  decreaseGoal: 'Giảm mục tiêu ngày', increaseGoal: 'Tăng mục tiêu ngày', localData: 'Dữ liệu trên thiết bị này',
   nerdMode: 'Chế độ nâng cao', nerdHint: 'Tùy chỉnh khoảng cách giữa các lần ôn cho từng thuật toán.',
   nerdEnabled: 'Thay đổi áp dụng từ lần đánh giá tiếp theo. Tắt chế độ này để dùng mặc định và giữ lại các tùy chỉnh.',
   resetAlgorithm: 'Khôi phục mặc định', previewGood: 'Thẻ mới · bốn lần chọn Nhớ',

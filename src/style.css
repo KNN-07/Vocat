@@ -385,6 +385,41 @@ label + .hint, .fields + .hint { margin-top: -8px }
 }
 
 /* Advanced scheduling */
+dialog:has(> .settings) { width: min(840px, 94vw); height: min(490px, 90dvh); padding: 0; overflow: hidden }
+dialog[open]:has(> .settings) { display: flex; flex-direction: column }
+dialog:has(> .settings) .modalTitle { position: absolute; inset: 20px 22px auto 24px; margin: 0 }
+dialog:has(> .settings) h2 { padding-left: 40px; background: url('/cat.svg') left center / 32px auto no-repeat }
+dialog:has(> .settings) > .error { padding: 0 22px }
+.settings { display: grid; grid-template-columns: max(190px, 25%) minmax(0, 1fr); flex: 1; min-height: 0 }
+.settingsTabs {
+  display: flex; flex-direction: column; gap: 6px; padding: 82px 14px 16px;
+  background: #fff7ed; border-right: 1px solid var(--line); overflow: auto;
+}
+.settingsTabs button { min-height: 48px; justify-content: start; gap: 12px; padding: 0 15px; border-radius: 14px; color: #70645d }
+.settingsTabs button:hover { background: #fbeddf }
+.settingsTabs button[aria-selected=true] { background: #ffe4cd; color: #b44417 }
+.settingsBody { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-height: 0; --inset: 32px }
+.settingsHeading { padding: 24px 70px 20px var(--inset); font-size: 26px }
+.settings [role=tabpanel] { overflow: auto; overscroll-behavior: contain; padding: 0 var(--inset) 24px; outline-offset: -4px }
+.settings input { scroll-margin-block: 32px 10px }
+.settingRow { display: grid; grid-template-columns: 1fr 168px; align-items: center; gap: 28px; padding-block: 24px }
+.settingRow + .settingRow { border-top: 1px solid var(--line) }
+.settingRow :is(label, strong) { display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 850 }
+.settingRow svg { color: var(--accent) }
+.settingRow .hint { margin-top: 7px }
+.settingRow select { margin: 0; padding-inline: 12px; height: 46px }
+.goalStepper { display: flex; align-items: center; padding: 4px; border: 1.5px solid #e4dacf; border-radius: 13px; background: white }
+.goalStepper input { margin: 0; padding: 4px 0; text-align: center; font-weight: 850; border: 0; appearance: textfield }
+.goalStepper input::-webkit-inner-spin-button { appearance: none }
+.goalStepper:has(:invalid) { border-color: #d1412b }
+.goalStepper button { border-radius: 9px; flex: none; width: 36px; height: 36px; background: var(--peach) }
+.goalStepper button:hover:enabled { background: #ffdfc4 }
+.goalStepper button:disabled, .saveSettings button:disabled { cursor: not-allowed }
+.offlineReady { margin-top: 16px; background: #e3f6ec; padding: 16px; border-radius: 14px; color: #24745b }
+#panel-offline .settingRow { display: block }
+.saveSettings { padding: 18px var(--inset) 22px; border-top: 1px solid var(--line) }
+.saveSettings .row { justify-content: end }
+.saveSettings .error { margin: 0 0 12px; font-size: 14px }
 .nerd { border: 1px solid #f0ddc8; border-radius: 18px; background: #fff7e9; padding: 14px 16px }
 .nerdToggle { display: flex; align-items: center; gap: 9px; font-weight: 900; font-size: 16px; cursor: pointer }
 .nerdToggle svg { width: 24px; height: 24px; color: var(--accent) }
@@ -403,12 +438,36 @@ label + .hint, .fields + .hint { margin-top: -8px }
 .intervalPreview { font-size: 14px; margin-top: 16px; color: #315d51 }
 .intervalPreview div { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 6px }
 .intervalPreview span { text-align: center; border-radius: 10px; padding: 7px 2px; background: #ddf4e9; font-weight: 850 }
-.saveSettings { position: sticky; bottom: -26px; padding: 10px 0 20px; margin: -8px 0 -16px; background: #fffefa }
-.saveSettings button { width: 100% }
-.saveSettings button:disabled { cursor: not-allowed }
 @media (max-width: 720px) {
-  .saveSettings { bottom: -20px }
+  dialog:has(> .settings) { height: min(630px, 92dvh); max-height: 92dvh }
+  dialog:has(> .settings) .modalTitle { inset: 14px 16px auto 18px }
+  .settings { grid-template-columns: 100%; grid-template-rows: auto minmax(0, 1fr) }
+  .settingsTabs { flex-direction: row; padding: 66px 14px 12px; border: 0; border-bottom: 1px solid var(--line) }
+  .settingsTabs button { flex: 1; min-height: 42px; justify-content: center; gap: 6px; padding: 0 4px; font-size: 14px; border-radius: 12px }
+  .settingsTabs svg { width: 17px; height: 17px }
+  .settingsBody { --inset: 20px; grid-template-rows: minmax(0, 1fr) auto }
+  .settingsHeading { display: none }
+  .settingRow { gap: 12px; padding-block: 20px }
+  .saveSettings { padding-block: 14px 18px }
+  .saveSettings .primary { flex: 1 }
   .nerd { padding: 12px }
   .tuning .fields { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .intervalPreview { font-size: 13px }
+}
+@media (max-width: 550px) {
+  .settingRow { grid-template-columns: 1fr }
+  .settingsTabs button { flex-direction: column; gap: 3px; min-height: 56px; padding-inline: 0 }
+  .settingsTabs svg { width: 20px; height: 20px }
+}
+@media (max-width: 355px) {
+  .settingsTabs { padding-inline: 8px; gap: 3px }
+  .settingsTabs button { font-size: 13px }
+  .settingsBody { --inset: 14px }
+  .saveSettings button { padding-inline: 12px }
+}
+@media (max-height: 450px) {
+  dialog:has(> .settings) .modalTitle { top: 8px }
+  .settingsHeading { padding-block: 12px }
+  .settingsTabs { padding-top: 52px }
+  .saveSettings { padding-block: 8px 12px }
 }

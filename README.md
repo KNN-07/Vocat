@@ -20,7 +20,7 @@ npm run build
 npm run preview
 ```
 
-Open the local URL printed by Vite. Visit **Settings** and check for **Ready for offline study** once the service worker takes control. Use **Install Vocat** if offered, or your browser's install or Add to Home Screen action. The development server runs without a service worker.
+Open the local URL printed by Vite. Visit **Settings → Offline** and check for **Ready for offline study** once the service worker takes control. Use **Install Vocat** if offered, or your browser's install or Add to Home Screen action. The development server runs without a service worker.
 
 ## Deploy to GitHub Pages
 
@@ -62,7 +62,7 @@ Switching methods preserves existing due dates and review totals. Each card star
 
 ### Nerd mode
 
-Open **Settings → Review algorithm**, choose an algorithm, then enable **Nerd mode**. The preview shows the four intervals a new card would receive if you select **Good** at each due date. Changing the preview does not log reviews. Select **Save changes** to apply settings to all packs on this device.
+Open **Settings → Reviews → Review algorithm**, choose an algorithm, then enable **Nerd mode**. The preview shows the four intervals a new card would receive if you select **Good** at each due date. Changing the preview does not log reviews. Select **Save changes** to apply settings to all packs on this device.
 
 | Algorithm | Adjustable settings |
 | --- | --- |

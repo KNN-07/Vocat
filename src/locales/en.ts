@@ -24,6 +24,8 @@ export default {
   packScope: 'Vocabulary by pack', noLibrary: 'Add a pack to start tracking words.',
   today: 'Today', thisWeek: 'This week', week: 'Last 7 days', reviewed: 'Cards reviewed', learned: 'Words studied',
   total: 'Total words', perPack: 'Progress by pack', goalHint: 'Cards per day', reviews: 'Reviews',
+  general: 'General', languageHint: 'Your word packs keep their original languages.',
+  decreaseGoal: 'Decrease daily goal', increaseGoal: 'Increase daily goal', localData: 'Data on this device',
   nerdMode: 'Nerd mode', nerdHint: 'Customize review intervals for each algorithm.',
   nerdEnabled: 'Changes apply at the next rating. Turn this off to use defaults and keep your custom settings for later.',
   resetAlgorithm: 'Reset defaults', previewGood: 'New card · four Good ratings',

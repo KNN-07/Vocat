@@ -176,7 +176,7 @@ function App({ initial }: { initial: Initial }) {
         {Object.entries(locales).map(([locale,name]) => <button key={locale} className="secondary" lang={locale}
           onClick={() => saveSettings({ ...prefs, locale: locale as Locale })}>{name}{locale === prefs.locale && <Check/>}</button>)}
       </div> }
-      case 'settings': return { title: t.settings, body: <Settings value={prefs} save={saveSettings} install={install && (() => {
+      case 'settings': return { title: t.settings, body: <Settings value={prefs} save={saveSettings} close={() => open()} install={install && (() => {
         install.prompt().finally(() => setInstall(undefined))
       })}/> }
       case 'folder': return { title: p.folder ? t.editFolder : t.newFolder, body:
